@@ -269,6 +269,36 @@
       .dl-card p { margin: 0 0 20px; color: var(--muted); font-size: 15.5px; line-height: 1.65; }
       .dl-card .btn { width: 100%; }
       .dl-note { text-align: center; color: var(--muted); font-size: 14.5px; font-weight: 600; margin: 18px 0 0; }
+      .dl-steps { list-style: none; margin: 0 0 22px; padding: 0; display: flex; flex-direction: column; gap: 12px; counter-reset: step; }
+      .dl-steps li { display: flex; align-items: flex-start; gap: 12px; color: var(--muted); font-size: 15.5px; line-height: 1.55; counter-increment: step; }
+      .dl-steps li::before {
+        content: counter(step); flex: none; width: 26px; height: 26px; border-radius: 50%;
+        background: var(--grad); color: #fff; font-weight: 800; font-size: 13.5px; line-height: 1;
+        display: grid; place-items: center; margin-top: 1px;
+        box-shadow: 0 4px 12px rgba(192, 38, 211, 0.35);
+      }
+
+      /* ---------- Cookie consent ---------- */
+      .cookie-bar {
+        position: fixed; left: 0; right: 0; bottom: 0; z-index: 90;
+        background: rgba(13, 10, 28, 0.95); backdrop-filter: blur(14px);
+        border-top: 1px solid var(--line);
+        transform: translateY(110%); transition: transform 0.35s ease;
+        padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px));
+      }
+      .cookie-bar.show { transform: translateY(0); }
+      @media (prefers-reduced-motion: reduce) { .cookie-bar { transition: none; } }
+      .cookie-in { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; padding-top: 16px; padding-bottom: 16px; }
+      .cookie-txt { margin: 0; flex: 1 1 300px; color: var(--muted); font-size: 15px; line-height: 1.55; }
+      .cookie-txt a { color: var(--text); font-weight: 700; white-space: nowrap; }
+      .cookie-btns { display: flex; gap: 10px; flex: none; }
+      .cookie-btns .btn { min-height: 44px; padding: 10px 22px; font-size: 15px; }
+      .btn-ghost { background: transparent; color: var(--muted); border: 1px solid var(--line); }
+      .btn-ghost:hover { color: var(--text); border-color: rgba(255, 255, 255, 0.32); }
+      @media (max-width: 560px) {
+        .cookie-btns { width: 100%; }
+        .cookie-btns .btn { flex: 1; }
+      }
 
       /* ---------- About ---------- */
       .about-box {
@@ -567,7 +597,11 @@
                 <svg width="30" height="30" viewBox="0 0 24 24" fill="#4ade80" aria-hidden="true"><path d="M6 18c0 .55.45 1 1 1h1v3.5c0 .83.67 1.5 1.5 1.5s1.5-.67 1.5-1.5V19h2v3.5c0 .83.67 1.5 1.5 1.5s1.5-.67 1.5-1.5V19h1c.55 0 1-.45 1-1V8H6v10zM3.5 8C2.67 8 2 8.67 2 9.5v7c0 .83.67 1.5 1.5 1.5S5 17.33 5 16.5v-7C5 8.67 4.33 8 3.5 8zm17 0c-.83 0-1.5.67-1.5 1.5v7c0 .83.67 1.5 1.5 1.5s1.5-.67 1.5-1.5v-7c0-.83-.67-1.5-1.5-1.5zm-4.97-5.84 1.13-1.13c.2-.2.2-.51 0-.71-.2-.2-.51-.2-.71 0l-1.2 1.2C13.76 1.23 12.88 1 12 1c-.88 0-1.76.23-2.75.52l-1.2-1.2c-.2-.2-.51-.2-.71 0-.2.2-.2.51 0 .71l1.13 1.13C6.94 3.06 6 5.36 6 8h12c0-2.64-.94-4.94-2.47-5.84zM10 5H9V4h1v1zm5 0h-1V4h1v1z"/></svg>
               </div>
               <h3 data-i18n="dl_android_t">Android uchun</h3>
-              <p data-i18n="dl_android_p">Ilovani Chrome'da oching, menyuni bosing va «Ilovani o'rnatish» ni tanlang. PandZon bosh ekraningizda chiqadi va to'liq ekranda ochiladi.</p>
+              <ol class="dl-steps">
+                <li data-i18n="dl_a1">«Ilovani ochish» tugmasini bosing</li>
+                <li data-i18n="dl_a2">Chrome menyusini (⋮) oching va «Ilovani o'rnatish» ni tanlang</li>
+                <li data-i18n="dl_a3">«O'rnatish» ni bosib tasdiqlang</li>
+              </ol>
               <a class="btn btn-grad" href="https://muse.ai/s/jonyloop-server-axd6xnxrtxyzxgxsg/4Kygxsa4kpv5ddYQlY2Ws3BeTK9VlUhrp9pqXbkA4vo" target="_blank" rel="noopener noreferrer"><span data-i18n="dl_btn">Ochish va o'rnatish</span></a>
             </article>
             <article class="dl-card" id="dlIphone">
@@ -576,7 +610,11 @@
                 <svg width="30" height="30" viewBox="0 0 24 24" fill="#f5f3fc" aria-hidden="true"><path d="M17.05 12.54c-.03-2.89 2.36-4.27 2.47-4.34-1.35-1.97-3.44-2.24-4.18-2.27-1.78-.18-3.47 1.05-4.37 1.05-.9 0-2.29-1.02-3.77-1-1.94.03-3.72 1.13-4.72 2.86-2.01 3.49-.51 8.66 1.45 11.5.96 1.39 2.1 2.94 3.6 2.88 1.45-.06 2-.93 3.74-.93s2.24.93 3.77.9c1.56-.02 2.55-1.41 3.5-2.8 1.1-1.61 1.55-3.17 1.58-3.25-.04-.02-3.03-1.16-3.07-4.6zM14.16 4.06c.8-.97 1.34-2.32 1.19-3.66-1.15.05-2.55.77-3.38 1.74-.74.86-1.39 2.23-1.22 3.55 1.29.1 2.6-.65 3.41-1.63z"/></svg>
               </div>
               <h3 data-i18n="dl_iphone_t">iPhone uchun</h3>
-              <p data-i18n="dl_iphone_p">Ilovani Safari'da oching, «Ulashish» tugmasini bosing va «Bosh ekranga qo'shish» ni tanlang. PandZon bosh ekraningizda chiqadi va to'liq ekranda ochiladi.</p>
+              <ol class="dl-steps">
+                <li data-i18n="dl_i1">«Ilovani ochish» tugmasini bosing — ilova Safari'da ochilsin</li>
+                <li data-i18n="dl_i2">«Ulashish» tugmasini bosing va «Bosh ekranga qo'shish» ni tanlang</li>
+                <li data-i18n="dl_i3">«Qo'shish» tugmasini bosing</li>
+              </ol>
               <a class="btn btn-grad" href="https://muse.ai/s/jonyloop-server-axd6xnxrtxyzxgxsg/4Kygxsa4kpv5ddYQlY2Ws3BeTK9VlUhrp9pqXbkA4vo" target="_blank" rel="noopener noreferrer"><span data-i18n="dl_btn">Ochish va o'rnatish</span></a>
             </article>
           </div>
@@ -637,6 +675,17 @@
       </div>
     </footer>
 
+    <!-- ===== Cookie consent ===== -->
+    <div class="cookie-bar" id="cookieBar" role="region" aria-label="Cookie">
+      <div class="wrap cookie-in">
+        <p class="cookie-txt"><span data-i18n="cookie_text">Biz sayt ishlashi uchun cookie fayllardan foydalanamiz.</span> <a href="#maxfiylik" data-i18n="cookie_privacy">Maxfiylik siyosati</a></p>
+        <div class="cookie-btns">
+          <button type="button" class="btn btn-ghost" id="cookieDecline" data-i18n="cookie_decline">Rad etish</button>
+          <button type="button" class="btn btn-grad" id="cookieAccept" data-i18n="cookie_accept">Qabul qilaman</button>
+        </div>
+      </div>
+    </div>
+
     <script>
       var I18N = {
         uz: {
@@ -687,7 +736,17 @@
           dl_btn: "Ochish va o'rnatish",
           dl_yours: "Sizning qurilmangiz",
           dl_note: "Bepul · Brauzerda ishlaydi · Do'kondan yuklash shart emas",
-          lang_label: "Tilni tanlash"
+          lang_label: "Tilni tanlash",
+          dl_a1: "«Ilovani ochish» tugmasini bosing",
+          dl_a2: "Chrome menyusini (⋮) oching va «Ilovani o'rnatish» ni tanlang",
+          dl_a3: "«O'rnatish» ni bosib tasdiqlang",
+          dl_i1: "«Ilovani ochish» tugmasini bosing — ilova Safari'da ochilsin",
+          dl_i2: "«Ulashish» tugmasini bosing va «Bosh ekranga qo'shish» ni tanlang",
+          dl_i3: "«Qo'shish» tugmasini bosing",
+          cookie_text: "Biz sayt ishlashi uchun cookie fayllardan foydalanamiz.",
+          cookie_accept: "Qabul qilaman",
+          cookie_decline: "Rad etish",
+          cookie_privacy: "Maxfiylik siyosati"
         },
         en: {
           title: "PandZon — Video. Friends. Live moments.",
@@ -737,7 +796,17 @@
           dl_btn: "Open & install",
           dl_yours: "Your device",
           dl_note: "Free · Works in the browser · No store download needed",
-          lang_label: "Choose language"
+          lang_label: "Choose language",
+          dl_a1: "Tap the “Open the app” button",
+          dl_a2: "Open the Chrome menu (⋮) and choose “Install app”",
+          dl_a3: "Confirm by tapping “Install”",
+          dl_i1: "Tap the “Open the app” button — the app should open in Safari",
+          dl_i2: "Tap Share and choose “Add to Home Screen”",
+          dl_i3: "Tap “Add”",
+          cookie_text: "We use cookies to make the site work.",
+          cookie_accept: "Accept",
+          cookie_decline: "Decline",
+          cookie_privacy: "Privacy Policy"
         },
         ru: {
           title: "PandZon — Видео. Друзья. Живые моменты.",
@@ -787,7 +856,17 @@
           dl_btn: "Открыть и установить",
           dl_yours: "Ваше устройство",
           dl_note: "Бесплатно · Работает в браузере · Скачивание из магазина не нужно",
-          lang_label: "Выбрать язык"
+          lang_label: "Выбрать язык",
+          dl_a1: "Нажмите кнопку «Открыть приложение»",
+          dl_a2: "Откройте меню Chrome (⋮) и выберите «Установить приложение»",
+          dl_a3: "Подтвердите, нажав «Установить»",
+          dl_i1: "Нажмите кнопку «Открыть приложение» — приложение должно открыться в Safari",
+          dl_i2: "Нажмите «Поделиться» и выберите «На экран „Домой“»",
+          dl_i3: "Нажмите «Добавить»",
+          cookie_text: "Мы используем файлы cookie, чтобы сайт работал.",
+          cookie_accept: "Принимаю",
+          cookie_decline: "Отклонить",
+          cookie_privacy: "Политика конфиденциальности"
         },
         tr: {
           title: "PandZon — Video. Arkadaşlar. Canlı anlar.",
@@ -837,7 +916,17 @@
           dl_btn: "Aç ve yükle",
           dl_yours: "Cihazınız",
           dl_note: "Ücretsiz · Tarayıcıda çalışır · Mağazadan indirme gerekmez",
-          lang_label: "Dil seçin"
+          lang_label: "Dil seçin",
+          dl_a1: "“Uygulamayı aç” düğmesine dokunun",
+          dl_a2: "Chrome menüsünü (⋮) açın ve “Uygulamayı yükle”yi seçin",
+          dl_a3: "“Yükle”ye dokunarak onaylayın",
+          dl_i1: "“Uygulamayı aç” düğmesine dokunun — uygulama Safari'de açılsın",
+          dl_i2: "Paylaş'a dokunun ve “Ana Ekrana Ekle”yi seçin",
+          dl_i3: "“Ekle”ye dokunun",
+          cookie_text: "Sitenin çalışması için çerezler kullanıyoruz.",
+          cookie_accept: "Kabul ediyorum",
+          cookie_decline: "Reddet",
+          cookie_privacy: "Gizlilik Politikası"
         },
         kk: {
           title: "PandZon — Бейне. Достар. Жанды сәттер.",
@@ -887,7 +976,17 @@
           dl_btn: "Ашу және орнату",
           dl_yours: "Сіздің құрылғыңыз",
           dl_note: "Тегін · Браузерде жұмыс істейді · Дүкеннен жүктеу қажет емес",
-          lang_label: "Тілді таңдау"
+          lang_label: "Тілді таңдау",
+          dl_a1: "«Қосымшаны ашу» түймесін басыңыз",
+          dl_a2: "Chrome мәзірін (⋮) ашып, «Қосымшаны орнату» таңдаңыз",
+          dl_a3: "«Орнату» басып растаңыз",
+          dl_i1: "«Қосымшаны ашу» түймесін басыңыз — қосымша Safari-де ашылсын",
+          dl_i2: "«Бөлісу» түймесін басып, «Басты экранға қосу» таңдаңыз",
+          dl_i3: "«Қосу» түймесін басыңыз",
+          cookie_text: "Сайт жұмыс істеуі үшін cookie файлдарын пайдаланамыз.",
+          cookie_accept: "Қабылдаймын",
+          cookie_decline: "Бас тарту",
+          cookie_privacy: "Құпиялылық саясаты"
         },
         ky: {
           title: "PandZon — Видео. Достор. Жандуу көз ирмемдер.",
@@ -937,7 +1036,17 @@
           dl_btn: "Ачуу жана орнотуу",
           dl_yours: "Сиздин түзмөгүңүз",
           dl_note: "Акысыз · Браузерде иштейт · Дүкөндөн жүктөө керек эмес",
-          lang_label: "Тил тандоо"
+          lang_label: "Тил тандоо",
+          dl_a1: "«Тиркемени ачуу» баскычын басыңыз",
+          dl_a2: "Chrome менюсун (⋮) ачып, «Тиркемени орнотуу» тандаңыз",
+          dl_a3: "«Орнотуу» басып ырастаңыз",
+          dl_i1: "«Тиркемени ачуу» баскычын басыңыз — тиркеме Safari'де ачылсын",
+          dl_i2: "«Бөлүшүү» баскычын басып, «Башкы экранга кошуу» тандаңыз",
+          dl_i3: "«Кошуу» баскычын басыңыз",
+          cookie_text: "Сайт иштеши үчүн cookie файлдарын колдонобуз.",
+          cookie_accept: "Кабыл алам",
+          cookie_decline: "Баш тартуу",
+          cookie_privacy: "Купуялуулук саясаты"
         },
         tg: {
           title: "PandZon — Видео. Дӯстон. Лаҳзаҳои зинда.",
@@ -987,7 +1096,17 @@
           dl_btn: "Кушодан ва насб",
           dl_yours: "Дастгоҳи шумо",
           dl_note: "Ройгон · Дар браузер кор мекунад · Боргирӣ аз мағоза лозим нест",
-          lang_label: "Интихоби забон"
+          lang_label: "Интихоби забон",
+          dl_a1: "Тугмаи «Кушодани барнома»-ро зер кунед",
+          dl_a2: "Менюи Chrome (⋮)-ро кушоед ва «Насби барнома»-ро интихоб кунед",
+          dl_a3: "Бо зер кардани «Насб» тасдиқ кунед",
+          dl_i1: "Тугмаи «Кушодани барнома»-ро зер кунед — барнома дар Safari кушода шавад",
+          dl_i2: "«Мубодила»-ро зер кунед ва «Илова ба экрани асосӣ»-ро интихоб кунед",
+          dl_i3: "Тугмаи «Илова»-ро зер кунед",
+          cookie_text: "Мо барои кори сайт аз файлҳои cookie истифода мебарем.",
+          cookie_accept: "Қабул мекунам",
+          cookie_decline: "Рад кардан",
+          cookie_privacy: "Сиёсати махфият"
         },
         az: {
           title: "PandZon — Video. Dostlar. Canlı anlar.",
@@ -1037,7 +1156,17 @@
           dl_btn: "Aç və quraşdır",
           dl_yours: "Cihazınız",
           dl_note: "Pulsuz · Brauzerdə işləyir · Mağazadan yükləmək lazım deyil",
-          lang_label: "Dil seçin"
+          lang_label: "Dil seçin",
+          dl_a1: "“Tətbiqi aç” düyməsinə toxunun",
+          dl_a2: "Chrome menyusunu (⋮) açın və “Tətbiqi quraşdır” seçin",
+          dl_a3: "“Quraşdır”a toxunaraq təsdiqləyin",
+          dl_i1: "“Tətbiqi aç” düyməsinə toxunun — tətbiq Safari-də açılsın",
+          dl_i2: "“Paylaş”a toxunun və “Əsas ekrana əlavə et” seçin",
+          dl_i3: "“Əlavə et” düyməsinə toxunun",
+          cookie_text: "Saytın işləməsi üçün cookie fayllarından istifadə edirik.",
+          cookie_accept: "Qəbul edirəm",
+          cookie_decline: "Rədd et",
+          cookie_privacy: "Məxfilik siyasəti"
         },
         tk: {
           title: "PandZon — Wideo. Dostlar. Janly pursatlar.",
@@ -1087,7 +1216,17 @@
           dl_btn: "Açmak we gurnamak",
           dl_yours: "Enjamyňyz",
           dl_note: "Mugt · Brauzerde işleýär · Dükandan ýüklemek gerek däl",
-          lang_label: "Dil saýlaň"
+          lang_label: "Dil saýlaň",
+          dl_a1: "«Programmany aç» düwmesine basyň",
+          dl_a2: "Chrome menýusyny (⋮) açyň we «Programmany gurnamak» saýlaň",
+          dl_a3: "«Gurnamak» basyp tassyklaň",
+          dl_i1: "«Programmany aç» düwmesine basyň — programma Safari-de açylsyn",
+          dl_i2: "«Paýlaşmak» düwmesine basyň we «Baş ekrana goşmak» saýlaň",
+          dl_i3: "«Goşmak» düwmesine basyň",
+          cookie_text: "Saýtyň işlemegi üçin cookie faýllaryny ulanýarys.",
+          cookie_accept: "Kabul edýärin",
+          cookie_decline: "Ret etmek",
+          cookie_privacy: "Gizlinlik syýasaty"
         },
         ar: {
           title: "PandZon — فيديو. أصدقاء. لحظات حية.",
@@ -1137,7 +1276,17 @@
           dl_btn: "افتح وثبّت",
           dl_yours: "جهازك",
           dl_note: "مجاني · يعمل في المتصفح · لا حاجة للتنزيل من متجر",
-          lang_label: "اختر اللغة"
+          lang_label: "اختر اللغة",
+          dl_a1: "اضغط على زر «افتح التطبيق»",
+          dl_a2: "افتح قائمة Chrome (⋮) واختر «تثبيت التطبيق»",
+          dl_a3: "أكّد بالضغط على «تثبيت»",
+          dl_i1: "اضغط على زر «افتح التطبيق» — ليُفتح التطبيق في Safari",
+          dl_i2: "اضغط على «مشاركة» واختر «إضافة إلى الشاشة الرئيسية»",
+          dl_i3: "اضغط على «إضافة»",
+          cookie_text: "نستخدم ملفات تعريف الارتباط (الكوكيز) لعمل الموقع.",
+          cookie_accept: "أقبل",
+          cookie_decline: "رفض",
+          cookie_privacy: "سياسة الخصوصية"
         },
         fa: {
           title: "PandZon — ویدیو. دوستان. لحظات زنده.",
@@ -1187,7 +1336,17 @@
           dl_btn: "باز کردن و نصب",
           dl_yours: "دستگاه شما",
           dl_note: "رایگان · در مرورگر کار می‌کند · نیازی به دانلود از فروشگاه نیست",
-          lang_label: "انتخاب زبان"
+          lang_label: "انتخاب زبان",
+          dl_a1: "روی دکمه «باز کردن اپلیکیشن» بزنید",
+          dl_a2: "منوی Chrome (⋮) را باز کنید و «نصب اپ» را انتخاب کنید",
+          dl_a3: "با زدن «نصب» تأیید کنید",
+          dl_i1: "روی دکمه «باز کردن اپلیکیشن» بزنید — اپ در Safari باز شود",
+          dl_i2: "روی «اشتراک‌گذاری» بزنید و «افزودن به صفحه اصلی» را انتخاب کنید",
+          dl_i3: "روی «افزودن» بزنید",
+          cookie_text: "ما برای کارکرد سایت از کوکی‌ها استفاده می‌کنیم.",
+          cookie_accept: "می‌پذیرم",
+          cookie_decline: "رد کردن",
+          cookie_privacy: "سیاست حریم خصوصی"
         },
         ur: {
           title: "PandZon — ویڈیو۔ دوست۔ لائیو لمحات۔",
@@ -1237,7 +1396,17 @@
           dl_btn: "کھولیں اور انسٹال کریں",
           dl_yours: "آپ کا آلہ",
           dl_note: "مفت · براؤزر میں کام کرتا ہے · اسٹور سے ڈاؤن لوڈ کی ضرورت نہیں",
-          lang_label: "زبان منتخب کریں"
+          lang_label: "زبان منتخب کریں",
+          dl_a1: "«ایپ کھولیں» بٹن پر ٹیپ کریں",
+          dl_a2: "Chrome مینیو (⋮) کھولیں اور «ایپ انسٹال کریں» منتخب کریں",
+          dl_a3: "«انسٹال» پر ٹیپ کر کے تصدیق کریں",
+          dl_i1: "«ایپ کھولیں» بٹن پر ٹیپ کریں — ایپ Safari میں کھلے",
+          dl_i2: "«شیئر» پر ٹیپ کریں اور «ہوم اسکرین پر شامل کریں» منتخب کریں",
+          dl_i3: "«شامل کریں» پر ٹیپ کریں",
+          cookie_text: "ہم سائٹ کے کام کرنے کے لیے کوکیز استعمال کرتے ہیں۔",
+          cookie_accept: "قبول کرتا ہوں",
+          cookie_decline: "مسترد کریں",
+          cookie_privacy: "رازداری کی پالیسی"
         },
         hi: {
           title: "PandZon — वीडियो। दोस्त। लाइव पल।",
@@ -1287,7 +1456,17 @@
           dl_btn: "खोलें और इंस्टॉल करें",
           dl_yours: "आपका डिवाइस",
           dl_note: "मुफ़्त · ब्राउज़र में काम करता है · स्टोर से डाउनलोड की ज़रूरत नहीं",
-          lang_label: "भाषा चुनें"
+          lang_label: "भाषा चुनें",
+          dl_a1: "“ऐप खोलें” बटन पर टैप करें",
+          dl_a2: "Chrome मेनू (⋮) खोलें और “ऐप इंस्टॉल करें” चुनें",
+          dl_a3: "“इंस्टॉल करें” पर टैप करके पुष्टि करें",
+          dl_i1: "“ऐप खोलें” बटन पर टैप करें — ऐप Safari में खुले",
+          dl_i2: "शेयर पर टैप करें और “होम स्क्रीन पर जोड़ें” चुनें",
+          dl_i3: "“जोड़ें” पर टैप करें",
+          cookie_text: "हम साइट के काम करने के लिए कुकीज़ का उपयोग करते हैं।",
+          cookie_accept: "स्वीकार करता हूँ",
+          cookie_decline: "अस्वीकार करें",
+          cookie_privacy: "गोपनीयता नीति"
         },
         de: {
           title: "PandZon — Video. Freunde. Live-Momente.",
@@ -1337,7 +1516,17 @@
           dl_btn: "Öffnen & installieren",
           dl_yours: "Dein Gerät",
           dl_note: "Kostenlos · Läuft im Browser · Kein Download aus einem Store nötig",
-          lang_label: "Sprache wählen"
+          lang_label: "Sprache wählen",
+          dl_a1: "Tippe auf die Schaltfläche „App öffnen“",
+          dl_a2: "Öffne das Chrome-Menü (⋮) und wähle „App installieren“",
+          dl_a3: "Bestätige mit „Installieren“",
+          dl_i1: "Tippe auf die Schaltfläche „App öffnen“ – die App soll sich in Safari öffnen",
+          dl_i2: "Tippe auf Teilen und wähle „Zum Home-Bildschirm“",
+          dl_i3: "Tippe auf „Hinzufügen“",
+          cookie_text: "Wir verwenden Cookies, damit die Website funktioniert.",
+          cookie_accept: "Akzeptieren",
+          cookie_decline: "Ablehnen",
+          cookie_privacy: "Datenschutzerklärung"
         },
         fr: {
           title: "PandZon — Vidéo. Amis. Moments en direct.",
@@ -1387,7 +1576,17 @@
           dl_btn: "Ouvrir et installer",
           dl_yours: "Votre appareil",
           dl_note: "Gratuit · Fonctionne dans le navigateur · Aucun téléchargement depuis une boutique nécessaire",
-          lang_label: "Choisir la langue"
+          lang_label: "Choisir la langue",
+          dl_a1: "Touchez le bouton « Ouvrir l'application »",
+          dl_a2: "Ouvrez le menu Chrome (⋮) et choisissez « Installer l'application »",
+          dl_a3: "Confirmez en touchant « Installer »",
+          dl_i1: "Touchez le bouton « Ouvrir l'application » — elle doit s'ouvrir dans Safari",
+          dl_i2: "Touchez Partager et choisissez « Ajouter à l'écran d'accueil »",
+          dl_i3: "Touchez « Ajouter »",
+          cookie_text: "Nous utilisons des cookies pour faire fonctionner le site.",
+          cookie_accept: "J'accepte",
+          cookie_decline: "Refuser",
+          cookie_privacy: "Politique de confidentialité"
         },
         es: {
           title: "PandZon — Video. Amigos. Momentos en vivo.",
@@ -1437,7 +1636,17 @@
           dl_btn: "Abrir e instalar",
           dl_yours: "Tu dispositivo",
           dl_note: "Gratis · Funciona en el navegador · No necesitas descargarla de una tienda",
-          lang_label: "Elegir idioma"
+          lang_label: "Elegir idioma",
+          dl_a1: "Toca el botón «Abrir la app»",
+          dl_a2: "Abre el menú de Chrome (⋮) y elige «Instalar app»",
+          dl_a3: "Confirma tocando «Instalar»",
+          dl_i1: "Toca el botón «Abrir la app»: debe abrirse en Safari",
+          dl_i2: "Toca Compartir y elige «Añadir a pantalla de inicio»",
+          dl_i3: "Toca «Añadir»",
+          cookie_text: "Usamos cookies para que el sitio funcione.",
+          cookie_accept: "Acepto",
+          cookie_decline: "Rechazar",
+          cookie_privacy: "Política de privacidad"
         },
         pt: {
           title: "PandZon — Vídeo. Amigos. Momentos ao vivo.",
@@ -1487,7 +1696,17 @@
           dl_btn: "Abrir e instalar",
           dl_yours: "Seu dispositivo",
           dl_note: "Grátis · Funciona no navegador · Não precisa baixar de uma loja",
-          lang_label: "Escolher idioma"
+          lang_label: "Escolher idioma",
+          dl_a1: "Toque no botão “Abrir o app”",
+          dl_a2: "Abra o menu do Chrome (⋮) e escolha “Instalar app”",
+          dl_a3: "Confirme tocando em “Instalar”",
+          dl_i1: "Toque no botão “Abrir o app” — ele deve abrir no Safari",
+          dl_i2: "Toque em Compartilhar e escolha “Adicionar à Tela de Início”",
+          dl_i3: "Toque em “Adicionar”",
+          cookie_text: "Usamos cookies para o site funcionar.",
+          cookie_accept: "Aceitar",
+          cookie_decline: "Recusar",
+          cookie_privacy: "Política de Privacidade"
         },
         it: {
           title: "PandZon — Video. Amici. Momenti live.",
@@ -1537,7 +1756,17 @@
           dl_btn: "Apri e installa",
           dl_yours: "Il tuo dispositivo",
           dl_note: "Gratis · Funziona nel browser · Nessun download da uno store necessario",
-          lang_label: "Scegli la lingua"
+          lang_label: "Scegli la lingua",
+          dl_a1: "Tocca il pulsante «Apri l'app»",
+          dl_a2: "Apri il menu di Chrome (⋮) e scegli «Installa app»",
+          dl_a3: "Conferma toccando «Installa»",
+          dl_i1: "Tocca il pulsante «Apri l'app» — deve aprirsi in Safari",
+          dl_i2: "Tocca Condividi e scegli «Aggiungi alla schermata Home»",
+          dl_i3: "Tocca «Aggiungi»",
+          cookie_text: "Utilizziamo i cookie per far funzionare il sito.",
+          cookie_accept: "Accetto",
+          cookie_decline: "Rifiuta",
+          cookie_privacy: "Informativa sulla privacy"
         },
         zh: {
           title: "PandZon — 视频。朋友。直播瞬间。",
@@ -1587,7 +1816,17 @@
           dl_btn: "打开并安装",
           dl_yours: "你的设备",
           dl_note: "免费 · 在浏览器中运行 · 无需从商店下载",
-          lang_label: "选择语言"
+          lang_label: "选择语言",
+          dl_a1: "点击“打开应用”按钮",
+          dl_a2: "打开 Chrome 菜单 (⋮)，选择“安装应用”",
+          dl_a3: "点击“安装”确认",
+          dl_i1: "点击“打开应用”按钮——应用应在 Safari 中打开",
+          dl_i2: "点击“共享”，选择“添加到主屏幕”",
+          dl_i3: "点击“添加”",
+          cookie_text: "我们使用 Cookie 来保障网站运行。",
+          cookie_accept: "接受",
+          cookie_decline: "拒绝",
+          cookie_privacy: "隐私政策"
         },
         ja: {
           title: "PandZon — 動画。友達。ライブな瞬間。",
@@ -1637,7 +1876,17 @@
           dl_btn: "開いてインストール",
           dl_yours: "お使いのデバイス",
           dl_note: "無料 · ブラウザで動作 · ストアからのダウンロード不要",
-          lang_label: "言語を選択"
+          lang_label: "言語を選択",
+          dl_a1: "「アプリを開く」ボタンをタップ",
+          dl_a2: "Chromeのメニュー (⋮) を開き、「アプリをインストール」を選択",
+          dl_a3: "「インストール」をタップして確定",
+          dl_i1: "「アプリを開く」ボタンをタップ — Safariで開いてください",
+          dl_i2: "共有をタップし、「ホーム画面に追加」を選択",
+          dl_i3: "「追加」をタップ",
+          cookie_text: "当サイトでは、サイトの動作のためにCookieを使用しています。",
+          cookie_accept: "同意する",
+          cookie_decline: "拒否する",
+          cookie_privacy: "プライバシーポリシー"
         },
         ko: {
           title: "PandZon — 영상. 친구. 라이브 순간.",
@@ -1687,7 +1936,17 @@
           dl_btn: "열고 설치하기",
           dl_yours: "내 기기",
           dl_note: "무료 · 브라우저에서 실행 · 스토어 다운로드 불필요",
-          lang_label: "언어 선택"
+          lang_label: "언어 선택",
+          dl_a1: "'앱 열기' 버튼을 누르세요",
+          dl_a2: "Chrome 메뉴 (⋮)를 열고 '앱 설치'를 선택하세요",
+          dl_a3: "'설치'를 눌러 확인하세요",
+          dl_i1: "'앱 열기' 버튼을 누르세요 — 앱이 Safari에서 열려야 합니다",
+          dl_i2: "공유를 누르고 '홈 화면에 추가'를 선택하세요",
+          dl_i3: "'추가'를 누르세요",
+          cookie_text: "사이트가 작동하도록 쿠키를 사용합니다.",
+          cookie_accept: "동의합니다",
+          cookie_decline: "거부",
+          cookie_privacy: "개인정보 처리방침"
         },
         id: {
           title: "PandZon — Video. Teman. Momen langsung.",
@@ -1737,7 +1996,17 @@
           dl_btn: "Buka & instal",
           dl_yours: "Perangkatmu",
           dl_note: "Gratis · Berfungsi di browser · Tidak perlu unduh dari toko",
-          lang_label: "Pilih bahasa"
+          lang_label: "Pilih bahasa",
+          dl_a1: "Ketuk tombol “Buka aplikasi”",
+          dl_a2: "Buka menu Chrome (⋮) dan pilih “Instal aplikasi”",
+          dl_a3: "Konfirmasi dengan mengetuk “Instal”",
+          dl_i1: "Ketuk tombol “Buka aplikasi” — aplikasi harus terbuka di Safari",
+          dl_i2: "Ketuk Bagikan dan pilih “Tambah ke Layar Utama”",
+          dl_i3: "Ketuk “Tambah”",
+          cookie_text: "Kami menggunakan cookie agar situs berfungsi.",
+          cookie_accept: "Saya setuju",
+          cookie_decline: "Tolak",
+          cookie_privacy: "Kebijakan Privasi"
         },
         uk: {
           title: "PandZon — Відео. Друзі. Живі моменти.",
@@ -1787,7 +2056,17 @@
           dl_btn: "Відкрити та встановити",
           dl_yours: "Ваш пристрій",
           dl_note: "Безкоштовно · Працює у браузері · Завантаження з магазину не потрібне",
-          lang_label: "Обрати мову"
+          lang_label: "Обрати мову",
+          dl_a1: "Натисніть кнопку «Відкрити застосунок»",
+          dl_a2: "Відкрийте меню Chrome (⋮) і виберіть «Встановити застосунок»",
+          dl_a3: "Підтвердіть, натиснувши «Встановити»",
+          dl_i1: "Натисніть кнопку «Відкрити застосунок» — застосунок має відкритися в Safari",
+          dl_i2: "Натисніть «Поділитися» і виберіть «На Початковий екран»",
+          dl_i3: "Натисніть «Додати»",
+          cookie_text: "Ми використовуємо файли cookie, щоб сайт працював.",
+          cookie_accept: "Приймаю",
+          cookie_decline: "Відхилити",
+          cookie_privacy: "Політика конфіденційності"
         },
         bg: {
           title: "PandZon — Видео. Приятели. Моменти на живо.",
@@ -1837,7 +2116,17 @@
           dl_btn: "Отвори и инсталирай",
           dl_yours: "Вашето устройство",
           dl_note: "Безплатно · Работи в браузъра · Не е нужно изтегляне от магазин",
-          lang_label: "Избор на език"
+          lang_label: "Избор на език",
+          dl_a1: "Докоснете бутона „Отвори приложението“",
+          dl_a2: "Отворете менюто на Chrome (⋮) и изберете „Инсталиране на приложението“",
+          dl_a3: "Потвърдете с „Инсталиране“",
+          dl_i1: "Докоснете бутона „Отвори приложението“ — приложението трябва да се отвори в Safari",
+          dl_i2: "Докоснете „Споделяне“ и изберете „Добавяне към начален екран“",
+          dl_i3: "Докоснете „Добавяне“",
+          cookie_text: "Използваме бисквитки, за да работи сайтът.",
+          cookie_accept: "Приемам",
+          cookie_decline: "Отказвам",
+          cookie_privacy: "Политика за поверителност"
         }
       };
       var RTL_LANGS = { ar: true, fa: true, ur: true };
@@ -1899,6 +2188,23 @@
           if (isIOS && i) i.classList.add("is-yours");
           else if (isAndroid && a) a.classList.add("is-yours");
         } catch (e) {}
+      })();
+      (function cookieConsent() {
+        var bar = document.getElementById("cookieBar");
+        if (!bar) return;
+        var saved = null;
+        try { saved = localStorage.getItem("pandzon-cookie-consent"); } catch (e) {}
+        if (!saved) {
+          setTimeout(function () { bar.classList.add("show"); }, 600);
+        }
+        function choose(val) {
+          try { localStorage.setItem("pandzon-cookie-consent", val); } catch (e) {}
+          bar.classList.remove("show");
+        }
+        var acc = document.getElementById("cookieAccept");
+        var dec = document.getElementById("cookieDecline");
+        if (acc) acc.addEventListener("click", function () { choose("accepted"); });
+        if (dec) dec.addEventListener("click", function () { choose("declined"); });
       })();
       applyLang(detectLang(), false);
     </script>
