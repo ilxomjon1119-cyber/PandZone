@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PandZon — Video. Do'stlar. Jonli lahzalar.</title>
+<meta name="description" content="PandZon — yangi avlod qisqa video ijtimoiy tarmog'i. Video yuklang, do'stlar bilan ulashing, jonli lahzalarni tuting.">
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { font-family: -apple-system, 'Segoe UI', Roboto, Arial, sans-serif; background:#0b0b14; color:#fff; }
+  .grad-text { background: linear-gradient(90deg,#a855f7,#ec4899,#f97316); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .grad-bg { background: linear-gradient(135deg,#7c3aed,#db2777,#ea580c); }
+  header { display:flex; align-items:center; gap:12px; padding:18px 28px; max-width:1100px; margin:0 auto; }
+  header .name { font-size:24px; font-weight:800; }
+  nav { margin-left:auto; display:flex; gap:22px; font-size:15px; }
+  nav a { color:#cfcfe0; text-decoration:none; }
+  nav a:hover { color:#fff; }
+  .hero { text-align:center; padding:64px 20px 40px; max-width:820px; margin:0 auto; }
+  .hero h1 { font-size:52px; font-weight:900; line-height:1.1; }
+  .hero p { color:#b9b9cf; font-size:19px; margin:20px auto 30px; max-width:560px; }
+  .btns { display:flex; gap:14px; justify-content:center; flex-wrap:wrap; }
+  .btn { padding:14px 28px; border-radius:999px; font-weight:700; font-size:16px; text-decoration:none; color:#fff; }
+  .btn.store { background:#1c1c2b; border:1px solid #34344d; color:#e8e8f5; }
+  .soon { display:block; font-size:11px; font-weight:600; color:#f0abfc; letter-spacing:.08em; text-transform:uppercase; }
+  .logo-wrap { display:flex; justify-content:center; margin-bottom:8px; }
+  section { max-width:1100px; margin:0 auto; padding:48px 24px; }
+  h2 { font-size:32px; font-weight:800; text-align:center; margin-bottom:30px; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:18px; }
+  .card { background:#141423; border:1px solid #262640; border-radius:18px; padding:24px; }
+  .card .ic { font-size:30px; margin-bottom:10px; }
+  .card h3 { font-size:18px; margin-bottom:6px; }
+  .card p { color:#a9a9c4; font-size:14.5px; line-height:1.5; }
+  .phones { display:flex; gap:20px; justify-content:center; flex-wrap:wrap; }
+  .phone { width:230px; height:470px; background:#10101c; border:2px solid #2c2c48; border-radius:34px; padding:14px; }
+  .phone .scr { height:100%; border-radius:24px; background:linear-gradient(160deg,#1d1033,#12081f 55%,#241013); padding:14px; display:flex; flex-direction:column; gap:10px; }
+  .bar { height:10px; border-radius:6px; background:#ffffff2b; }
+  .bar.w40{width:40%} .bar.w70{width:70%} .bar.w55{width:55%}
+  .vid { flex:1; border-radius:16px; background:linear-gradient(150deg,#7c3aed66,#ec489966,#f9731666); display:flex; align-items:center; justify-content:center; font-size:44px; }
+  .row { display:flex; gap:8px; align-items:center; }
+  .dot { width:26px; height:26px; border-radius:50%; }
+  .about { text-align:center; color:#b9b9cf; max-width:640px; margin:0 auto; font-size:17px; line-height:1.6; }
+  footer { border-top:1px solid #22223a; padding:28px 24px; text-align:center; color:#8a8aa5; font-size:14px; }
+  footer a { color:#cfcfe0; text-decoration:none; margin:0 10px; }
+  @media (max-width:560px){ .hero h1{font-size:38px} nav{display:none} }
+</style>
+</head>
+<body>
+<header>
+  <svg width="44" height="44" viewBox="0 0 100 100" aria-label="PandZon logotipi">
+    <defs><linearGradient id="g1" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#a855f7"/><stop offset=".55" stop-color="#ec4899"/><stop offset="1" stop-color="#f97316"/>
+    </linearGradient></defs>
+    <circle cx="30" cy="24" r="13" fill="#15151f" stroke="url(#g1)" stroke-width="3"/>
+    <circle cx="70" cy="24" r="13" fill="#15151f" stroke="url(#g1)" stroke-width="3"/>
+    <ellipse cx="50" cy="56" rx="34" ry="30" fill="#fff"/>
+    <ellipse cx="38" cy="50" rx="8" ry="10" fill="#15151f"/>
+    <ellipse cx="62" cy="50" rx="8" ry="10" fill="#15151f"/>
+    <circle cx="38" cy="52" r="3.2" fill="#fff"/><circle cx="62" cy="52" r="3.2" fill="#fff"/>
+    <path d="M44 66 L58 66 L50 74 Z" fill="#15151f"/>
+    <path d="M45 30 L45 12 L68 21 Z" fill="url(#g1)"/>
+  </svg>
+  <div class="name">Pand<span class="grad-text">Zon</span></div>
+  <nav>
+    <a href="#imkoniyatlar">Imkoniyatlar</a>
+    <a href="#ilova">Ilova</a>
+    <a href="#haqida">Haqida</a>
+  </nav>
+</header>
+
+<div class="hero">
+  <div class="logo-wrap">
+    <svg width="150" height="150" viewBox="0 0 100 100" aria-label="PandZon logotipi">
+      <circle cx="30" cy="24" r="13" fill="#15151f" stroke="url(#g1)" stroke-width="3"/>
+      <circle cx="70" cy="24" r="13" fill="#15151f" stroke="url(#g1)" stroke-width="3"/>
+      <ellipse cx="50" cy="56" rx="34" ry="30" fill="#fff"/>
+      <ellipse cx="38" cy="50" rx="8" ry="10" fill="#15151f"/>
+      <ellipse cx="62" cy="50" rx="8" ry="10" fill="#15151f"/>
+      <circle cx="38" cy="52" r="3.2" fill="#fff"/><circle cx="62" cy="52" r="3.2" fill="#fff"/>
+      <path d="M44 66 L58 66 L50 74 Z" fill="#15151f"/>
+      <path d="M45 30 L45 12 L68 21 Z" fill="url(#g1)"/>
+    </svg>
+  </div>
+  <h1>Pand<span class="grad-text">Zon</span></h1>
+  <p><strong style="color:#fff">Video. Do'stlar. Jonli lahzalar.</strong><br>
+  PandZon — qisqa videolar, reels va jonli muloqot uchun yangi avlod ijtimoiy tarmog'i.</p>
+  <div class="btns">
+    <a class="btn grad-bg" href="#ilova">Ilovani ko'rish</a>
+    <span class="btn store"> App Store<span class="soon">Tez kunda</span></span>
+    <span class="btn store"> Google Play<span class="soon">Tez kunda</span></span>
+  </div>
+</div>
+
+<section id="imkoniyatlar">
+  <h2>Imkoniyatlar</h2>
+  <div class="grid">
+    <div class="card"><div class="ic">🎬</div><h3>Videolar va Reels</h3><p>Qisqa videolar yuklang, tomosha qiling va do'stlaringiz bilan ulashing.</p></div>
+    <div class="card"><div class="ic">❤️</div><h3>Layk va reaksiyalar</h3><p>Yurakchani ikki marta bosing yoki emoji reaksiya qoldiring — hislaringizni bildiring.</p></div>
+    <div class="card"><div class="ic">💬</div><h3>Chat</h3><p>Xabar, rasm va video yuboring, iqtibos qilib javob bering va reaksiya qoldiring.</p></div>
+    <div class="card"><div class="ic">✨</div><h3>Hikoyalar</h3><p>Kunlik lahzalaringizni hikoya qilib ulashing — do'stlaringiz darhol ko'radi.</p></div>
+    <div class="card"><div class="ic">🔴</div><h3>Jonli efir</h3><p>Jonli efir tez kunda — obunachilaringiz bilan real vaqtda muloqot qiling.</p></div>
+    <div class="card"><div class="ic">🌍</div><h3>56 til</h3><p>Ilova 56 tilda ishlaydi — o'z tilingizni tanlang va qulay foydalaning.</p></div>
+  </div>
+</section>
+
+<section id="ilova">
+  <h2>Ilova ko'rinishi</h2>
+  <div class="phones">
+    <div class="phone"><div class="scr">
+      <div class="row"><div class="dot grad-bg"></div><div class="bar w55"></div></div>
+      <div class="vid">▶️</div>
+      <div class="bar w70"></div><div class="bar w40"></div>
+      <div class="row"><span>❤️</span><span>💬</span><span>✈️</span><span style="margin-left:auto">🔖</span></div>
+    </div></div>
+    <div class="phone"><div class="scr">
+      <div class="bar w40"></div>
+      <div class="vid">🐼</div>
+      <div class="row"><div class="dot grad-bg"></div><div class="bar w55"></div></div>
+      <div class="bar w70"></div><div class="bar w40"></div>
+    </div></div>
+    <div class="phone"><div class="scr">
+      <div class="row"><div class="dot grad-bg"></div><div class="bar w55"></div></div>
+      <div class="bar w70"></div><div class="bar w55"></div><div class="bar w40"></div>
+      <div style="margin-top:auto" class="row"><span>＋</span><span>😊</span><div class="bar" style="flex:1"></div><span>✈️</span></div>
+    </div></div>
+  </div>
+</section>
+
+<section id="haqida">
+  <h2>PandZon haqida</h2>
+  <p class="about">PandZon — video, do'stlar va jonli lahzalar birlashgan yangi ijtimoiy tarmoq.
+  Jony Studio tomonidan yaratilmoqda. Maqsadimiz — har bir insonga o'z hikoyasini video orqali aytish imkonini berish.</p>
+</section>
+
+<footer>
+  <div style="margin-bottom:8px"><a href="#imkoniyatlar">Imkoniyatlar</a> · <a href="#ilova">Ilova</a> · <a href="#haqida">Haqida</a></div>
+  © 2026 PandZon · Jony Studio
+</footer>
+</body>
+</html>
