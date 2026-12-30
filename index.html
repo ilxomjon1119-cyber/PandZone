@@ -246,6 +246,30 @@
       .phone-cap small { display: block; color: var(--muted); font-weight: 600; font-size: 13px; margin-top: 3px; }
       .phone-col { display: flex; flex-direction: column; align-items: center; }
 
+
+      /* ---------- Download ---------- */
+      .dl-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+      @media (max-width: 760px) { .dl-grid { grid-template-columns: 1fr; } }
+      .dl-card {
+        position: relative; background: var(--surface); border: 1px solid var(--line);
+        border-radius: var(--radius); padding: 30px 26px 28px;
+      }
+      .dl-card.is-yours { border-color: rgba(236, 72, 153, 0.65); box-shadow: 0 0 0 1px rgba(236, 72, 153, 0.35), 0 18px 44px rgba(192, 38, 211, 0.18); }
+      .dl-badge {
+        display: none; position: absolute; top: 18px; inset-inline-end: 18px;
+        font-size: 11px; font-weight: 800; letter-spacing: 0.04em; text-transform: uppercase;
+        background: var(--grad); color: #fff; border-radius: 999px; padding: 5px 10px; white-space: nowrap;
+      }
+      .dl-card.is-yours .dl-badge { display: inline-flex; }
+      .dl-ic {
+        width: 56px; height: 56px; border-radius: 16px; display: grid; place-items: center;
+        background: var(--grad-soft); border: 1px solid rgba(255,255,255,0.08); margin-bottom: 18px;
+      }
+      .dl-card h3 { margin: 0 0 10px; font-size: 21px; font-weight: 800; padding-inline-end: 8px; }
+      .dl-card p { margin: 0 0 20px; color: var(--muted); font-size: 15.5px; line-height: 1.65; }
+      .dl-card .btn { width: 100%; }
+      .dl-note { text-align: center; color: var(--muted); font-size: 14.5px; font-weight: 600; margin: 18px 0 0; }
+
       /* ---------- About ---------- */
       .about-box {
         background: var(--surface); border: 1px solid var(--line); border-radius: 28px;
@@ -302,7 +326,8 @@
           <a href="#imkoniyatlar" data-i18n="nav_features">Imkoniyatlar</a>
           <a href="#ilova" data-i18n="nav_app">Ilova</a>
           <a href="#haqida" data-i18n="nav_about">Haqida</a>
-          <a class="btn btn-grad btn-nav" href="#ilova" data-i18n="open_app">Ilovani ochish</a>
+          <a href="#yuklash" data-i18n="nav_download">Yuklab olish</a>
+          <a class="btn btn-grad btn-nav" href="https://muse.ai/s/jonyloop-server-axd6xnxrtxyzxgxsg/4Kygxsa4kpv5ddYQlY2Ws3BeTK9VlUhrp9pqXbkA4vo" target="_blank" rel="noopener noreferrer" data-i18n="open_app">Ilovani ochish</a>
         </nav>
         <div class="lang-wrap">
           <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9S14.5 18.4 12 21c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3z"/></svg>
@@ -347,7 +372,7 @@
           <p class="slogan"><span data-i18n="slogan_a">Video. Do'stlar.</span> <em data-i18n="slogan_b">Jonli lahzalar.</em></p>
           <p class="hero-sub" data-i18n="hero_sub">PandZon — qisqa videolar ko'rish va ulashish, hikoyalar joylash va do'stlar bilan chatda muloqot qilish uchun yaratilgan yangi avlod video ijtimoiy tarmog'i.</p>
           <div class="hero-cta">
-            <a class="btn btn-grad" href="#ilova">
+            <a class="btn btn-grad" href="https://muse.ai/s/jonyloop-server-axd6xnxrtxyzxgxsg/4Kygxsa4kpv5ddYQlY2Ws3BeTK9VlUhrp9pqXbkA4vo" target="_blank" rel="noopener noreferrer">
               <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5-11-6.5z"/></svg>
               <span data-i18n="open_app">Ilovani ochish</span>
             </a>
@@ -527,6 +552,38 @@
         </div>
       </section>
 
+
+      <!-- ===== Download ===== -->
+      <section id="yuklash">
+        <div class="wrap">
+          <div class="sec-head center">
+            <h2 data-i18n="dl_h">PandZonni yuklab olish</h2>
+            <p data-i18n="dl_sub">PandZonni brauzerda oching va bosh ekranga qo'shing — u xuddi haqiqiy ilovadek ishlaydi, do'kon kerak emas. Quyida telefoningizni tanlang.</p>
+          </div>
+          <div class="dl-grid">
+            <article class="dl-card" id="dlAndroid">
+              <span class="dl-badge" data-i18n="dl_yours">Sizning qurilmangiz</span>
+              <div class="dl-ic" aria-hidden="true">
+                <svg width="30" height="30" viewBox="0 0 24 24" fill="#4ade80" aria-hidden="true"><path d="M6 18c0 .55.45 1 1 1h1v3.5c0 .83.67 1.5 1.5 1.5s1.5-.67 1.5-1.5V19h2v3.5c0 .83.67 1.5 1.5 1.5s1.5-.67 1.5-1.5V19h1c.55 0 1-.45 1-1V8H6v10zM3.5 8C2.67 8 2 8.67 2 9.5v7c0 .83.67 1.5 1.5 1.5S5 17.33 5 16.5v-7C5 8.67 4.33 8 3.5 8zm17 0c-.83 0-1.5.67-1.5 1.5v7c0 .83.67 1.5 1.5 1.5s1.5-.67 1.5-1.5v-7c0-.83-.67-1.5-1.5-1.5zm-4.97-5.84 1.13-1.13c.2-.2.2-.51 0-.71-.2-.2-.51-.2-.71 0l-1.2 1.2C13.76 1.23 12.88 1 12 1c-.88 0-1.76.23-2.75.52l-1.2-1.2c-.2-.2-.51-.2-.71 0-.2.2-.2.51 0 .71l1.13 1.13C6.94 3.06 6 5.36 6 8h12c0-2.64-.94-4.94-2.47-5.84zM10 5H9V4h1v1zm5 0h-1V4h1v1z"/></svg>
+              </div>
+              <h3 data-i18n="dl_android_t">Android uchun</h3>
+              <p data-i18n="dl_android_p">Ilovani Chrome'da oching, menyuni bosing va «Ilovani o'rnatish» ni tanlang. PandZon bosh ekraningizda chiqadi va to'liq ekranda ochiladi.</p>
+              <a class="btn btn-grad" href="https://muse.ai/s/jonyloop-server-axd6xnxrtxyzxgxsg/4Kygxsa4kpv5ddYQlY2Ws3BeTK9VlUhrp9pqXbkA4vo" target="_blank" rel="noopener noreferrer"><span data-i18n="dl_btn">Ochish va o'rnatish</span></a>
+            </article>
+            <article class="dl-card" id="dlIphone">
+              <span class="dl-badge" data-i18n="dl_yours">Sizning qurilmangiz</span>
+              <div class="dl-ic" aria-hidden="true">
+                <svg width="30" height="30" viewBox="0 0 24 24" fill="#f5f3fc" aria-hidden="true"><path d="M17.05 12.54c-.03-2.89 2.36-4.27 2.47-4.34-1.35-1.97-3.44-2.24-4.18-2.27-1.78-.18-3.47 1.05-4.37 1.05-.9 0-2.29-1.02-3.77-1-1.94.03-3.72 1.13-4.72 2.86-2.01 3.49-.51 8.66 1.45 11.5.96 1.39 2.1 2.94 3.6 2.88 1.45-.06 2-.93 3.74-.93s2.24.93 3.77.9c1.56-.02 2.55-1.41 3.5-2.8 1.1-1.61 1.55-3.17 1.58-3.25-.04-.02-3.03-1.16-3.07-4.6zM14.16 4.06c.8-.97 1.34-2.32 1.19-3.66-1.15.05-2.55.77-3.38 1.74-.74.86-1.39 2.23-1.22 3.55 1.29.1 2.6-.65 3.41-1.63z"/></svg>
+              </div>
+              <h3 data-i18n="dl_iphone_t">iPhone uchun</h3>
+              <p data-i18n="dl_iphone_p">Ilovani Safari'da oching, «Ulashish» tugmasini bosing va «Bosh ekranga qo'shish» ni tanlang. PandZon bosh ekraningizda chiqadi va to'liq ekranda ochiladi.</p>
+              <a class="btn btn-grad" href="https://muse.ai/s/jonyloop-server-axd6xnxrtxyzxgxsg/4Kygxsa4kpv5ddYQlY2Ws3BeTK9VlUhrp9pqXbkA4vo" target="_blank" rel="noopener noreferrer"><span data-i18n="dl_btn">Ochish va o'rnatish</span></a>
+            </article>
+          </div>
+          <p class="dl-note" data-i18n="dl_note">Bepul · Brauzerda ishlaydi · Do'kondan yuklash shart emas</p>
+        </div>
+      </section>
+
       <!-- ===== About ===== -->
       <section id="haqida">
         <div class="wrap">
@@ -572,6 +629,7 @@
         <nav class="foot-links" aria-label="Footer">
           <a href="#imkoniyatlar" data-i18n="nav_features">Imkoniyatlar</a>
           <a href="#ilova" data-i18n="nav_app">Ilova</a>
+          <a href="#yuklash" data-i18n="nav_download">Yuklab olish</a>
           <a href="#maxfiylik" data-i18n="foot_priv">Maxfiylik</a>
           <a href="#shartlar" data-i18n="foot_terms">Shartlar</a>
         </nav>
@@ -619,6 +677,16 @@
           terms_p2: "Qoidalarni buzgan kontent va akkauntlar ogohlantirishsiz olib tashlanishi mumkin. Ilova imkoniyatlari bosqichma-bosqich kengayib boradi.",
           foot_priv: "Maxfiylik", foot_terms: "Shartlar",
           copy: "© 2026 PandZon · Jony Studio tomonidan yaratilgan. Barcha huquqlar himoyalangan.",
+          nav_download: "Yuklab olish",
+          dl_h: "PandZonni yuklab olish",
+          dl_sub: "PandZonni brauzerda oching va bosh ekranga qo'shing — u xuddi haqiqiy ilovadek ishlaydi, do'kon kerak emas. Quyida telefoningizni tanlang.",
+          dl_android_t: "Android uchun",
+          dl_iphone_t: "iPhone uchun",
+          dl_android_p: "Ilovani Chrome'da oching, ⋮ menyuni bosing va «Ilovani o'rnatish» (yoki «Bosh ekranga qo'shish») ni tanlang. PandZon bosh ekraningizda chiqadi va to'liq ekranda ochiladi.",
+          dl_iphone_p: "Ilovani Safari'da oching, «Ulashish» tugmasini bosing va «Bosh ekranga qo'shish» ni tanlang. PandZon bosh ekraningizda chiqadi va to'liq ekranda ochiladi.",
+          dl_btn: "Ochish va o'rnatish",
+          dl_yours: "Sizning qurilmangiz",
+          dl_note: "Bepul · Brauzerda ishlaydi · Do'kondan yuklash shart emas",
           lang_label: "Tilni tanlash"
         },
         en: {
@@ -659,6 +727,16 @@
           terms_p2: "Content and accounts that break the rules may be removed without warning. The app's features will keep expanding step by step.",
           foot_priv: "Privacy", foot_terms: "Terms",
           copy: "© 2026 PandZon · Created by Jony Studio. All rights reserved.",
+          nav_download: "Download",
+          dl_h: "Download PandZon",
+          dl_sub: "Open PandZon right in your browser and add it to your home screen — it works like a real app, no store needed. Pick your phone below.",
+          dl_android_t: "For Android",
+          dl_iphone_t: "For iPhone",
+          dl_android_p: "Open the app in Chrome, tap the ⋮ menu and choose “Install app” (or “Add to Home screen”). PandZon will appear on your home screen and open full-screen.",
+          dl_iphone_p: "Open the app in Safari, tap Share and choose “Add to Home Screen”. PandZon will appear on your home screen and open full-screen.",
+          dl_btn: "Open & install",
+          dl_yours: "Your device",
+          dl_note: "Free · Works in the browser · No store download needed",
           lang_label: "Choose language"
         },
         ru: {
@@ -699,6 +777,16 @@
           terms_p2: "Контент и аккаунты, нарушающие правила, могут быть удалены без предупреждения. Возможности приложения будут постепенно расширяться.",
           foot_priv: "Конфиденциальность", foot_terms: "Условия",
           copy: "© 2026 PandZon · Создано Jony Studio. Все права защищены.",
+          nav_download: "Скачать",
+          dl_h: "Скачать PandZon",
+          dl_sub: "Откройте PandZon прямо в браузере и добавьте на главный экран — он работает как настоящее приложение, магазин не нужен. Выберите свой телефон ниже.",
+          dl_android_t: "Для Android",
+          dl_iphone_t: "Для iPhone",
+          dl_android_p: "Откройте приложение в Chrome, нажмите меню ⋮ и выберите «Установить приложение» (или «Добавить на главный экран»). PandZon появится на главном экране и будет открываться на весь экран.",
+          dl_iphone_p: "Откройте приложение в Safari, нажмите «Поделиться» и выберите «На экран „Домой“». PandZon появится на главном экране и будет открываться на весь экран.",
+          dl_btn: "Открыть и установить",
+          dl_yours: "Ваше устройство",
+          dl_note: "Бесплатно · Работает в браузере · Скачивание из магазина не нужно",
           lang_label: "Выбрать язык"
         },
         tr: {
@@ -739,6 +827,16 @@
           terms_p2: "Kuralları ihlal eden içerik ve hesaplar uyarı yapılmadan kaldırılabilir. Uygulamanın özellikleri aşama aşama genişleyecektir.",
           foot_priv: "Gizlilik", foot_terms: "Şartlar",
           copy: "© 2026 PandZon · Jony Studio tarafından oluşturuldu. Tüm hakları saklıdır.",
+          nav_download: "İndir",
+          dl_h: "PandZon'u indirin",
+          dl_sub: "PandZon'u doğrudan tarayıcınızda açın ve ana ekranınıza ekleyin — mağaza gerekmeden gerçek bir uygulama gibi çalışır. Aşağıdan telefonunuzu seçin.",
+          dl_android_t: "Android için",
+          dl_iphone_t: "iPhone için",
+          dl_android_p: "Uygulamayı Chrome'da açın, ⋮ menüsüne dokunun ve “Uygulamayı yükle” (veya “Ana ekrana ekle”) seçeneğini seçin. PandZon ana ekranınızda görünür ve tam ekran açılır.",
+          dl_iphone_p: "Uygulamayı Safari'de açın, Paylaş'a dokunun ve “Ana Ekrana Ekle”yi seçin. PandZon ana ekranınızda görünür ve tam ekran açılır.",
+          dl_btn: "Aç ve yükle",
+          dl_yours: "Cihazınız",
+          dl_note: "Ücretsiz · Tarayıcıda çalışır · Mağazadan indirme gerekmez",
           lang_label: "Dil seçin"
         },
         kk: {
@@ -779,6 +877,16 @@
           terms_p2: "Ережелерді бұзған контент пен аккаунттар ескертусіз жойылуы мүмкін. Қосымша мүмкіндіктері кезең-кезеңімен кеңейіп отырады.",
           foot_priv: "Құпиялылық", foot_terms: "Шарттар",
           copy: "© 2026 PandZon · Jony Studio жасаған. Барлық құқықтар қорғалған.",
+          nav_download: "Жүктеп алу",
+          dl_h: "PandZon жүктеп алу",
+          dl_sub: "PandZon-ды тікелей браузерде ашып, басты экранға қосыңыз — ол дүкенсіз-ақ нағыз қосымша сияқты жұмыс істейді. Төменнен телефоныңызды таңдаңыз.",
+          dl_android_t: "Android үшін",
+          dl_iphone_t: "iPhone үшін",
+          dl_android_p: "Қосымшаны Chrome-да ашыңыз, ⋮ мәзірін басып, «Қосымшаны орнату» (немесе «Басты экранға қосу») таңдаңыз. PandZon басты экраныңызда пайда болып, толық экранда ашылады.",
+          dl_iphone_p: "Қосымшаны Safari-де ашыңыз, «Бөлісу» түймесін басып, «Басты экранға қосу» таңдаңыз. PandZon басты экраныңызда пайда болып, толық экранда ашылады.",
+          dl_btn: "Ашу және орнату",
+          dl_yours: "Сіздің құрылғыңыз",
+          dl_note: "Тегін · Браузерде жұмыс істейді · Дүкеннен жүктеу қажет емес",
           lang_label: "Тілді таңдау"
         },
         ky: {
@@ -819,6 +927,16 @@
           terms_p2: "Эрежелерди бузган контент жана аккаунттар эскертүүсүз өчүрүлүшү мүмкүн. Тиркеменин мүмкүнчүлүктөрү баскыч-баскыч менен кеңейет.",
           foot_priv: "Купуялуулук", foot_terms: "Шарттар",
           copy: "© 2026 PandZon · Jony Studio тарабынан түзүлгөн. Бардык укуктар корголгон.",
+          nav_download: "Жүктөп алуу",
+          dl_h: "PandZon жүктөп алуу",
+          dl_sub: "PandZon'ду түз браузерде ачып, башкы экранга кошуңуз — ал дүкөнсүз эле чыныгы тиркеме сыяктуу иштейт. Төмөндөн телефонуңузду тандаңыз.",
+          dl_android_t: "Android үчүн",
+          dl_iphone_t: "iPhone үчүн",
+          dl_android_p: "Тиркемени Chrome'да ачыңыз, ⋮ менюсун басып, «Тиркемени орнотуу» (же «Башкы экранга кошуу») тандаңыз. PandZon башкы экраныңызда чыгып, толук экранда ачылат.",
+          dl_iphone_p: "Тиркемени Safari'де ачыңыз, «Бөлүшүү» баскычын басып, «Башкы экранга кошуу» тандаңыз. PandZon башкы экраныңызда чыгып, толук экранда ачылат.",
+          dl_btn: "Ачуу жана орнотуу",
+          dl_yours: "Сиздин түзмөгүңүз",
+          dl_note: "Акысыз · Браузерде иштейт · Дүкөндөн жүктөө керек эмес",
           lang_label: "Тил тандоо"
         },
         tg: {
@@ -859,6 +977,16 @@
           terms_p2: "Мундариҷа ва ҳисобҳое, ки қоидаҳоро вайрон мекунанд, метавонанд бе огоҳӣ нест карда шаванд. Имкониятҳои барнома марҳила ба марҳила васеъ мешаванд.",
           foot_priv: "Махфият", foot_terms: "Шартҳо",
           copy: "© 2026 PandZon · Аз ҷониби Jony Studio сохта шудааст. Ҳамаи ҳуқуқҳо ҳифз шудаанд.",
+          nav_download: "Боргирӣ",
+          dl_h: "Боргирии PandZon",
+          dl_sub: "PandZon-ро мустақиман дар браузер кушоед ва ба экрани асосӣ илова кунед — он бе мағоза мисли барномаи воқеӣ кор мекунад. Дар зер телефони худро интихоб кунед.",
+          dl_android_t: "Барои Android",
+          dl_iphone_t: "Барои iPhone",
+          dl_android_p: "Барномаро дар Chrome кушоед, менюи ⋮-ро зер кунед ва «Насби барнома» (ё «Илова ба экрани асосӣ»)-ро интихоб кунед. PandZon дар экрани асосӣ пайдо шуда, пурраэкран кушода мешавад.",
+          dl_iphone_p: "Барномаро дар Safari кушоед, «Мубодила»-ро зер кунед ва «Илова ба экрани асосӣ»-ро интихоб кунед. PandZon дар экрани асосӣ пайдо шуда, пурраэкран кушода мешавад.",
+          dl_btn: "Кушодан ва насб",
+          dl_yours: "Дастгоҳи шумо",
+          dl_note: "Ройгон · Дар браузер кор мекунад · Боргирӣ аз мағоза лозим нест",
           lang_label: "Интихоби забон"
         },
         az: {
@@ -899,6 +1027,16 @@
           terms_p2: "Qaydaları pozan məzmun və hesablar xəbərdarlıq edilmədən silinə bilər. Tətbiqin imkanları mərhələli şəkildə genişlənəcək.",
           foot_priv: "Məxfilik", foot_terms: "Şərtlər",
           copy: "© 2026 PandZon · Jony Studio tərəfindən yaradılıb. Bütün hüquqlar qorunur.",
+          nav_download: "Yüklə",
+          dl_h: "PandZon yükləyin",
+          dl_sub: "PandZon-u birbaşa brauzerdə açın və əsas ekrana əlavə edin — mağazasız, əsl tətbiq kimi işləyir. Aşağıdan telefonunuzu seçin.",
+          dl_android_t: "Android üçün",
+          dl_iphone_t: "iPhone üçün",
+          dl_android_p: "Tətbiqi Chrome-da açın, ⋮ menyusuna toxunun və «Tətbiqi quraşdır» (və ya «Əsas ekrana əlavə et») seçin. PandZon əsas ekranınızda görünəcək və tam ekranda açılacaq.",
+          dl_iphone_p: "Tətbiqi Safari-də açın, «Paylaş»a toxunun və «Əsas ekrana əlavə et» seçin. PandZon əsas ekranınızda görünəcək və tam ekranda açılacaq.",
+          dl_btn: "Aç və quraşdır",
+          dl_yours: "Cihazınız",
+          dl_note: "Pulsuz · Brauzerdə işləyir · Mağazadan yükləmək lazım deyil",
           lang_label: "Dil seçin"
         },
         tk: {
@@ -939,6 +1077,16 @@
           terms_p2: "Düzgünleri bozýan mazmun we hasaplar duýdurman aýrylyp bilner. Programmanyň mümkinçilikleri tapgyrlaýyn giňelder.",
           foot_priv: "Gizlinlik", foot_terms: "Şertler",
           copy: "© 2026 PandZon · Jony Studio tarapyndan döredildi. Ähli hukuklar goragly.",
+          nav_download: "Ýükläp al",
+          dl_h: "PandZon ýükläp alyň",
+          dl_sub: "PandZon-y göni brauzerde açyň we baş ekrana goşuň — ol dükan bolmasa-da, hakyky programma ýaly işleýär. Aşakdan telefonyňyzy saýlaň.",
+          dl_android_t: "Android üçin",
+          dl_iphone_t: "iPhone üçin",
+          dl_android_p: "Programmany Chrome-da açyň, ⋮ menýusyna basyň we «Programmany gurnamak» (ýa-da «Baş ekrana goşmak») saýlaň. PandZon baş ekranyňyzda peýda bolar we doly ekranda açylar.",
+          dl_iphone_p: "Programmany Safari-de açyň, «Paýlaşmak» düwmesine basyň we «Baş ekrana goşmak» saýlaň. PandZon baş ekranyňyzda peýda bolar we doly ekranda açylar.",
+          dl_btn: "Açmak we gurnamak",
+          dl_yours: "Enjamyňyz",
+          dl_note: "Mugt · Brauzerde işleýär · Dükandan ýüklemek gerek däl",
           lang_label: "Dil saýlaň"
         },
         ar: {
@@ -979,6 +1127,16 @@
           terms_p2: "قد يُحذف المحتوى والحسابات المخالفة للقواعد دون إشعار. وستتوسع ميزات التطبيق تدريجيًا.",
           foot_priv: "الخصوصية", foot_terms: "الشروط",
           copy: "© 2026 PandZon · من إنشاء Jony Studio. جميع الحقوق محفوظة.",
+          nav_download: "تنزيل",
+          dl_h: "حمّل PandZon",
+          dl_sub: "افتح PandZon مباشرة في متصفحك وأضفه إلى الشاشة الرئيسية — يعمل كتطبيق حقيقي دون الحاجة إلى متجر. اختر هاتفك أدناه.",
+          dl_android_t: "لأندرويد",
+          dl_iphone_t: "لآيفون",
+          dl_android_p: "افتح التطبيق في Chrome، اضغط على قائمة ⋮ واختر «تثبيت التطبيق» (أو «إضافة إلى الشاشة الرئيسية»). سيظهر PandZon على شاشتك الرئيسية ويفتح بملء الشاشة.",
+          dl_iphone_p: "افتح التطبيق في Safari، اضغط على «مشاركة» واختر «إضافة إلى الشاشة الرئيسية». سيظهر PandZon على شاشتك الرئيسية ويفتح بملء الشاشة.",
+          dl_btn: "افتح وثبّت",
+          dl_yours: "جهازك",
+          dl_note: "مجاني · يعمل في المتصفح · لا حاجة للتنزيل من متجر",
           lang_label: "اختر اللغة"
         },
         fa: {
@@ -1019,6 +1177,16 @@
           terms_p2: "محتوا و حساب‌های ناقض قوانین ممکن است بدون اخطار حذف شوند. امکانات اپلیکیشن به‌تدریج گسترش می‌یابد.",
           foot_priv: "حریم خصوصی", foot_terms: "شرایط",
           copy: "© 2026 PandZon · ساخته Jony Studio. تمامی حقوق محفوظ است.",
+          nav_download: "دانلود",
+          dl_h: "PandZon را دانلود کنید",
+          dl_sub: "PandZon را مستقیماً در مرورگرتان باز کنید و به صفحه اصلی اضافه کنید — بدون نیاز به فروشگاه، مثل یک اپ واقعی کار می‌کند. گوشی خود را در زیر انتخاب کنید.",
+          dl_android_t: "برای اندروید",
+          dl_iphone_t: "برای آیفون",
+          dl_android_p: "اپ را در Chrome باز کنید، روی منوی ⋮ بزنید و «نصب اپ» (یا «افزودن به صفحه اصلی») را انتخاب کنید. PandZon روی صفحه اصلی‌تان ظاهر می‌شود و تمام‌صفحه باز می‌شود.",
+          dl_iphone_p: "اپ را در Safari باز کنید، روی «اشتراک‌گذاری» بزنید و «افزودن به صفحه اصلی» را انتخاب کنید. PandZon روی صفحه اصلی‌تان ظاهر می‌شود و تمام‌صفحه باز می‌شود.",
+          dl_btn: "باز کردن و نصب",
+          dl_yours: "دستگاه شما",
+          dl_note: "رایگان · در مرورگر کار می‌کند · نیازی به دانلود از فروشگاه نیست",
           lang_label: "انتخاب زبان"
         },
         ur: {
@@ -1059,6 +1227,16 @@
           terms_p2: "قواعد توڑنے والا مواد اور اکاؤنٹس بغیر انتباہ ہٹائے جا سکتے ہیں۔ ایپ کی خصوصیات بتدریج بڑھتی رہیں گی۔",
           foot_priv: "رازداری", foot_terms: "شرائط",
           copy: "© 2026 PandZon · Jony Studio کی تخلیق۔ جملہ حقوق محفوظ ہیں۔",
+          nav_download: "ڈاؤن لوڈ",
+          dl_h: "PandZon ڈاؤن لوڈ کریں",
+          dl_sub: "PandZon کو براہ راست اپنے براؤزر میں کھولیں اور ہوم اسکرین پر شامل کریں — یہ اسٹور کے بغیر اصل ایپ کی طرح کام کرتا ہے۔ نیچے اپنا فون منتخب کریں۔",
+          dl_android_t: "Android کے لیے",
+          dl_iphone_t: "iPhone کے لیے",
+          dl_android_p: "ایپ کو Chrome میں کھولیں، ⋮ مینیو پر ٹیپ کریں اور «ایپ انسٹال کریں» (یا «ہوم اسکرین پر شامل کریں») منتخب کریں۔ PandZon آپ کی ہوم اسکرین پر ظاہر ہوگا اور فل اسکرین کھلے گا۔",
+          dl_iphone_p: "ایپ کو Safari میں کھولیں، «شیئر» پر ٹیپ کریں اور «ہوم اسکرین پر شامل کریں» منتخب کریں۔ PandZon آپ کی ہوم اسکرین پر ظاہر ہوگا اور فل اسکرین کھلے گا۔",
+          dl_btn: "کھولیں اور انسٹال کریں",
+          dl_yours: "آپ کا آلہ",
+          dl_note: "مفت · براؤزر میں کام کرتا ہے · اسٹور سے ڈاؤن لوڈ کی ضرورت نہیں",
           lang_label: "زبان منتخب کریں"
         },
         hi: {
@@ -1099,6 +1277,16 @@
           terms_p2: "नियम तोड़ने वाली सामग्री और खाते बिना चेतावनी हटाए जा सकते हैं। ऐप की सुविधाएँ धीरे-धीरे बढ़ती रहेंगी।",
           foot_priv: "गोपनीयता", foot_terms: "शर्तें",
           copy: "© 2026 PandZon · Jony Studio द्वारा निर्मित। सर्वाधिकार सुरक्षित।",
+          nav_download: "डाउनलोड",
+          dl_h: "PandZon डाउनलोड करें",
+          dl_sub: "PandZon को सीधे अपने ब्राउज़र में खोलें और होम स्क्रीन पर जोड़ें — यह बिना स्टोर के असली ऐप की तरह काम करता है। नीचे अपना फ़ोन चुनें।",
+          dl_android_t: "Android के लिए",
+          dl_iphone_t: "iPhone के लिए",
+          dl_android_p: "ऐप को Chrome में खोलें, ⋮ मेनू पर टैप करें और “ऐप इंस्टॉल करें” (या “होम स्क्रीन पर जोड़ें”) चुनें। PandZon आपकी होम स्क्रीन पर दिखेगा और फ़ुल-स्क्रीन खुलेगा।",
+          dl_iphone_p: "ऐप को Safari में खोलें, शेयर पर टैप करें और “होम स्क्रीन पर जोड़ें” चुनें। PandZon आपकी होम स्क्रीन पर दिखेगा और फ़ुल-स्क्रीन खुलेगा।",
+          dl_btn: "खोलें और इंस्टॉल करें",
+          dl_yours: "आपका डिवाइस",
+          dl_note: "मुफ़्त · ब्राउज़र में काम करता है · स्टोर से डाउनलोड की ज़रूरत नहीं",
           lang_label: "भाषा चुनें"
         },
         de: {
@@ -1139,6 +1327,16 @@
           terms_p2: "Inhalte und Konten, die gegen die Regeln verstoßen, können ohne Vorwarnung entfernt werden. Die Funktionen der App werden Schritt für Schritt erweitert.",
           foot_priv: "Datenschutz", foot_terms: "Bedingungen",
           copy: "© 2026 PandZon · Erstellt von Jony Studio. Alle Rechte vorbehalten.",
+          nav_download: "Herunterladen",
+          dl_h: "PandZon herunterladen",
+          dl_sub: "Öffne PandZon direkt in deinem Browser und füge es zum Startbildschirm hinzu — es funktioniert wie eine echte App, ganz ohne Store. Wähle unten dein Handy.",
+          dl_android_t: "Für Android",
+          dl_iphone_t: "Für iPhone",
+          dl_android_p: "Öffne die App in Chrome, tippe auf das ⋮-Menü und wähle „App installieren“ (oder „Zum Startbildschirm hinzufügen“). PandZon erscheint auf deinem Startbildschirm und öffnet sich im Vollbild.",
+          dl_iphone_p: "Öffne die App in Safari, tippe auf Teilen und wähle „Zum Home-Bildschirm“. PandZon erscheint auf deinem Startbildschirm und öffnet sich im Vollbild.",
+          dl_btn: "Öffnen & installieren",
+          dl_yours: "Dein Gerät",
+          dl_note: "Kostenlos · Läuft im Browser · Kein Download aus einem Store nötig",
           lang_label: "Sprache wählen"
         },
         fr: {
@@ -1179,6 +1377,16 @@
           terms_p2: "Les contenus et comptes qui enfreignent les règles peuvent être supprimés sans préavis. Les fonctionnalités de l'application s'élargiront progressivement.",
           foot_priv: "Confidentialité", foot_terms: "Conditions",
           copy: "© 2026 PandZon · Créé par Jony Studio. Tous droits réservés.",
+          nav_download: "Télécharger",
+          dl_h: "Télécharger PandZon",
+          dl_sub: "Ouvrez PandZon directement dans votre navigateur et ajoutez-le à votre écran d'accueil — il fonctionne comme une vraie application, sans boutique. Choisissez votre téléphone ci-dessous.",
+          dl_android_t: "Pour Android",
+          dl_iphone_t: "Pour iPhone",
+          dl_android_p: "Ouvrez l'application dans Chrome, touchez le menu ⋮ et choisissez « Installer l'application » (ou « Ajouter à l'écran d'accueil »). PandZon apparaîtra sur votre écran d'accueil et s'ouvrira en plein écran.",
+          dl_iphone_p: "Ouvrez l'application dans Safari, touchez Partager et choisissez « Ajouter à l'écran d'accueil ». PandZon apparaîtra sur votre écran d'accueil et s'ouvrira en plein écran.",
+          dl_btn: "Ouvrir et installer",
+          dl_yours: "Votre appareil",
+          dl_note: "Gratuit · Fonctionne dans le navigateur · Aucun téléchargement depuis une boutique nécessaire",
           lang_label: "Choisir la langue"
         },
         es: {
@@ -1219,6 +1427,16 @@
           terms_p2: "El contenido y las cuentas que incumplan las normas podrán eliminarse sin previo aviso. Las funciones de la app se ampliarán paso a paso.",
           foot_priv: "Privacidad", foot_terms: "Condiciones",
           copy: "© 2026 PandZon · Creado por Jony Studio. Todos los derechos reservados.",
+          nav_download: "Descargar",
+          dl_h: "Descargar PandZon",
+          dl_sub: "Abre PandZon directamente en tu navegador y añádelo a tu pantalla de inicio: funciona como una app real, sin tienda. Elige tu teléfono abajo.",
+          dl_android_t: "Para Android",
+          dl_iphone_t: "Para iPhone",
+          dl_android_p: "Abre la app en Chrome, toca el menú ⋮ y elige «Instalar app» (o «Añadir a pantalla de inicio»). PandZon aparecerá en tu pantalla de inicio y se abrirá a pantalla completa.",
+          dl_iphone_p: "Abre la app en Safari, toca Compartir y elige «Añadir a pantalla de inicio». PandZon aparecerá en tu pantalla de inicio y se abrirá a pantalla completa.",
+          dl_btn: "Abrir e instalar",
+          dl_yours: "Tu dispositivo",
+          dl_note: "Gratis · Funciona en el navegador · No necesitas descargarla de una tienda",
           lang_label: "Elegir idioma"
         },
         pt: {
@@ -1259,6 +1477,16 @@
           terms_p2: "Conteúdos e contas que violem as regras poderão ser removidos sem aviso. Os recursos do app serão ampliados passo a passo.",
           foot_priv: "Privacidade", foot_terms: "Termos",
           copy: "© 2026 PandZon · Criado pela Jony Studio. Todos os direitos reservados.",
+          nav_download: "Baixar",
+          dl_h: "Baixar o PandZon",
+          dl_sub: "Abra o PandZon direto no navegador e adicione-o à tela inicial — funciona como um app de verdade, sem loja. Escolha seu celular abaixo.",
+          dl_android_t: "Para Android",
+          dl_iphone_t: "Para iPhone",
+          dl_android_p: "Abra o app no Chrome, toque no menu ⋮ e escolha “Instalar app” (ou “Adicionar à tela inicial”). O PandZon aparecerá na sua tela inicial e abrirá em tela cheia.",
+          dl_iphone_p: "Abra o app no Safari, toque em Compartilhar e escolha “Adicionar à Tela de Início”. O PandZon aparecerá na sua tela inicial e abrirá em tela cheia.",
+          dl_btn: "Abrir e instalar",
+          dl_yours: "Seu dispositivo",
+          dl_note: "Grátis · Funciona no navegador · Não precisa baixar de uma loja",
           lang_label: "Escolher idioma"
         },
         it: {
@@ -1299,6 +1527,16 @@
           terms_p2: "Contenuti e account che violano le regole possono essere rimossi senza preavviso. Le funzioni dell'app si amplieranno passo dopo passo.",
           foot_priv: "Privacy", foot_terms: "Termini",
           copy: "© 2026 PandZon · Creato da Jony Studio. Tutti i diritti riservati.",
+          nav_download: "Scarica",
+          dl_h: "Scarica PandZon",
+          dl_sub: "Apri PandZon direttamente nel browser e aggiungilo alla schermata Home — funziona come una vera app, senza store. Scegli il tuo telefono qui sotto.",
+          dl_android_t: "Per Android",
+          dl_iphone_t: "Per iPhone",
+          dl_android_p: "Apri l'app in Chrome, tocca il menu ⋮ e scegli «Installa app» (o «Aggiungi a schermata Home»). PandZon apparirà sulla schermata Home e si aprirà a schermo intero.",
+          dl_iphone_p: "Apri l'app in Safari, tocca Condividi e scegli «Aggiungi alla schermata Home». PandZon apparirà sulla schermata Home e si aprirà a schermo intero.",
+          dl_btn: "Apri e installa",
+          dl_yours: "Il tuo dispositivo",
+          dl_note: "Gratis · Funziona nel browser · Nessun download da uno store necessario",
           lang_label: "Scegli la lingua"
         },
         zh: {
@@ -1339,6 +1577,16 @@
           terms_p2: "违反规则的内容和账号可能会在不另行通知的情况下被删除。应用功能将逐步扩展。",
           foot_priv: "隐私", foot_terms: "条款",
           copy: "© 2026 PandZon · 由 Jony Studio 打造。保留所有权利。",
+          nav_download: "下载",
+          dl_h: "下载 PandZon",
+          dl_sub: "直接在浏览器中打开 PandZon 并将其添加到主屏幕——无需商店，它就像真正的应用一样运行。在下方选择你的手机。",
+          dl_android_t: "Android 版",
+          dl_iphone_t: "iPhone 版",
+          dl_android_p: "在 Chrome 中打开应用，点击 ⋮ 菜单并选择“安装应用”（或“添加到主屏幕”）。PandZon 将出现在你的主屏幕上，并以全屏打开。",
+          dl_iphone_p: "在 Safari 中打开应用，点击“共享”并选择“添加到主屏幕”。PandZon 将出现在你的主屏幕上，并以全屏打开。",
+          dl_btn: "打开并安装",
+          dl_yours: "你的设备",
+          dl_note: "免费 · 在浏览器中运行 · 无需从商店下载",
           lang_label: "选择语言"
         },
         ja: {
@@ -1379,6 +1627,16 @@
           terms_p2: "ルールに違反するコンテンツやアカウントは、予告なく削除される場合があります。アプリの機能は段階的に拡大していきます。",
           foot_priv: "プライバシー", foot_terms: "規約",
           copy: "© 2026 PandZon · Jony Studio制作。全権利留保。",
+          nav_download: "ダウンロード",
+          dl_h: "PandZonをダウンロード",
+          dl_sub: "ブラウザでPandZonを直接開いてホーム画面に追加しましょう — ストア不要で、本物のアプリのように動作します。下でお使いのスマホを選んでください。",
+          dl_android_t: "Android向け",
+          dl_iphone_t: "iPhone向け",
+          dl_android_p: "Chromeでアプリを開き、⋮メニューをタップして「アプリをインストール」（または「ホーム画面に追加」）を選んでください。PandZonがホーム画面に表示され、全画面で開きます。",
+          dl_iphone_p: "Safariでアプリを開き、共有をタップして「ホーム画面に追加」を選んでください。PandZonがホーム画面に表示され、全画面で開きます。",
+          dl_btn: "開いてインストール",
+          dl_yours: "お使いのデバイス",
+          dl_note: "無料 · ブラウザで動作 · ストアからのダウンロード不要",
           lang_label: "言語を選択"
         },
         ko: {
@@ -1419,6 +1677,16 @@
           terms_p2: "규칙을 위반한 콘텐츠와 계정은 사전 통지 없이 삭제될 수 있습니다. 앱의 기능은 단계적으로 확장됩니다.",
           foot_priv: "개인정보", foot_terms: "약관",
           copy: "© 2026 PandZon · Jony Studio 제작. 모든 권리 보유.",
+          nav_download: "다운로드",
+          dl_h: "PandZon 다운로드",
+          dl_sub: "브라우저에서 PandZon을 바로 열고 홈 화면에 추가하세요 — 스토어 없이도 실제 앱처럼 작동합니다. 아래에서 휴대폰을 선택하세요.",
+          dl_android_t: "Android용",
+          dl_iphone_t: "iPhone용",
+          dl_android_p: "Chrome에서 앱을 열고 ⋮ 메뉴를 눌러 '앱 설치'(또는 '홈 화면에 추가')를 선택하세요. PandZon이 홈 화면에 나타나고 전체 화면으로 열립니다.",
+          dl_iphone_p: "Safari에서 앱을 열고 공유를 눌러 '홈 화면에 추가'를 선택하세요. PandZon이 홈 화면에 나타나고 전체 화면으로 열립니다.",
+          dl_btn: "열고 설치하기",
+          dl_yours: "내 기기",
+          dl_note: "무료 · 브라우저에서 실행 · 스토어 다운로드 불필요",
           lang_label: "언어 선택"
         },
         id: {
@@ -1459,6 +1727,16 @@
           terms_p2: "Konten dan akun yang melanggar aturan dapat dihapus tanpa pemberitahuan. Fitur aplikasi akan terus bertambah secara bertahap.",
           foot_priv: "Privasi", foot_terms: "Ketentuan",
           copy: "© 2026 PandZon · Dibuat oleh Jony Studio. Semua hak dilindungi.",
+          nav_download: "Unduh",
+          dl_h: "Unduh PandZon",
+          dl_sub: "Buka PandZon langsung di browsermu dan tambahkan ke layar utama — berfungsi seperti aplikasi sungguhan, tanpa toko aplikasi. Pilih ponselmu di bawah ini.",
+          dl_android_t: "Untuk Android",
+          dl_iphone_t: "Untuk iPhone",
+          dl_android_p: "Buka aplikasi di Chrome, ketuk menu ⋮ dan pilih “Instal aplikasi” (atau “Tambahkan ke Layar utama”). PandZon akan muncul di layar utama dan terbuka dalam layar penuh.",
+          dl_iphone_p: "Buka aplikasi di Safari, ketuk Bagikan dan pilih “Tambah ke Layar Utama”. PandZon akan muncul di layar utama dan terbuka dalam layar penuh.",
+          dl_btn: "Buka & instal",
+          dl_yours: "Perangkatmu",
+          dl_note: "Gratis · Berfungsi di browser · Tidak perlu unduh dari toko",
           lang_label: "Pilih bahasa"
         },
         uk: {
@@ -1499,6 +1777,16 @@
           terms_p2: "Контент і акаунти, що порушують правила, можуть бути видалені без попередження. Можливості застосунку поступово розширюватимуться.",
           foot_priv: "Конфіденційність", foot_terms: "Умови",
           copy: "© 2026 PandZon · Створено Jony Studio. Усі права захищено.",
+          nav_download: "Завантажити",
+          dl_h: "Завантажити PandZon",
+          dl_sub: "Відкрийте PandZon прямо у браузері та додайте на головний екран — він працює як справжній застосунок, магазин не потрібен. Виберіть свій телефон нижче.",
+          dl_android_t: "Для Android",
+          dl_iphone_t: "Для iPhone",
+          dl_android_p: "Відкрийте застосунок у Chrome, натисніть меню ⋮ і виберіть «Встановити застосунок» (або «Додати на головний екран»). PandZon з'явиться на головному екрані та відкриватиметься на весь екран.",
+          dl_iphone_p: "Відкрийте застосунок у Safari, натисніть «Поділитися» і виберіть «На Початковий екран». PandZon з'явиться на головному екрані та відкриватиметься на весь екран.",
+          dl_btn: "Відкрити та встановити",
+          dl_yours: "Ваш пристрій",
+          dl_note: "Безкоштовно · Працює у браузері · Завантаження з магазину не потрібне",
           lang_label: "Обрати мову"
         },
         bg: {
@@ -1539,6 +1827,16 @@
           terms_p2: "Съдържание и акаунти, които нарушават правилата, могат да бъдат премахнати без предупреждение. Възможностите на приложението ще се разширяват постепенно.",
           foot_priv: "Поверителност", foot_terms: "Условия",
           copy: "© 2026 PandZon · Създадено от Jony Studio. Всички права запазени.",
+          nav_download: "Изтегляне",
+          dl_h: "Изтеглете PandZon",
+          dl_sub: "Отворете PandZon директно в браузъра си и го добавете на началния екран — работи като истинско приложение, без магазин. Изберете телефона си по-долу.",
+          dl_android_t: "За Android",
+          dl_iphone_t: "За iPhone",
+          dl_android_p: "Отворете приложението в Chrome, докоснете менюто ⋮ и изберете „Инсталиране на приложението“ (или „Добавяне към началния екран“). PandZon ще се появи на началния ви екран и ще се отваря на цял екран.",
+          dl_iphone_p: "Отворете приложението в Safari, докоснете „Споделяне“ и изберете „Добавяне към начален екран“. PandZon ще се появи на началния ви екран и ще се отваря на цял екран.",
+          dl_btn: "Отвори и инсталирай",
+          dl_yours: "Вашето устройство",
+          dl_note: "Безплатно · Работи в браузъра · Не е нужно изтегляне от магазин",
           lang_label: "Избор на език"
         }
       };
@@ -1590,6 +1888,18 @@
       if (langSelect) {
         langSelect.addEventListener("change", function () { applyLang(this.value, true); });
       }
+
+      (function detectDeviceCard() {
+        try {
+          var ua = navigator.userAgent || "";
+          var isIOS = /iPhone|iPad|iPod/i.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+          var isAndroid = /Android/i.test(ua);
+          var a = document.getElementById("dlAndroid");
+          var i = document.getElementById("dlIphone");
+          if (isIOS && i) i.classList.add("is-yours");
+          else if (isAndroid && a) a.classList.add("is-yours");
+        } catch (e) {}
+      })();
       applyLang(detectLang(), false);
     </script>
   </body>
